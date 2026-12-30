@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" color="#65070e" viewBox="-25 0 91 76">
+<rect x="2" y="2" width="62" height="72" fill="#ffd3ad" stroke="#ffb079" stroke-width="4" stroke-dasharray="3 3"/>
+<rect x="6" y="6" width="54" height="64" fill="none" stroke="currentColor"/>
+<g fill="#fd6505"><circle cx="33" cy="26" r="12"/></g>
+<g stroke="currentColor" fill="none" stroke-width="1.4">
+<path d="M9 50h48M12 49V31h5v18M49 50V31h5v19M12 31q2-10 5 0M49 31q2-10 5 0M17 36h32M21 36v-7q12-16 24 0v7M23 49v-8M43 49v-8M26 50v-7q7-13 14 0v7M9 53h48"/>
+</g>
+<text x="33" y="64" font-family="Times New Roman,Times,serif" font-size="8.2" text-anchor="middle" fill="currentColor" letter-spacing="1">MUMBAI</text>
+<path d="M-24 19q10-5 21 0t21 0m-42 5q10-5 21 0t21 0m-42 5q10-5 21 0t21 0" stroke="currentColor" opacity=".65" fill="none"/>
+</svg>

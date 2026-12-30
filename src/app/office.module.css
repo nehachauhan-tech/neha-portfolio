@@ -1,0 +1,196 @@
+.scene {
+  width: 100%;
+  aspect-ratio: 1100 / 805;
+  position: relative;
+  isolation: isolate;
+  container-type: inline-size;
+  pointer-events: none;
+}
+
+.layer {
+  position: absolute;
+}
+
+.layer img {
+  user-select: none;
+}
+
+.scene::before {
+  content: "";
+  position: absolute;
+  inset: 91% 10% 2% 1%;
+  transform: skewY(5deg) skewX(-35deg);
+  background: #442a1eab;
+  filter: blur(1.4cqw);
+}
+
+.layer[data-layer="walls"] {
+  clip-path: polygon(0 0, 100% 0, 100% 77%, 95.5% 76.7%, 29.8% 71.65%, 9.3% 82.3%, 0 82.3%);
+}
+.layer[data-layer="floor"] {
+  clip-path: polygon(0 81.8%, 9.3% 81.8%, 29.8% 71.25%, 95.5% 76.3%, 100% 76.3%, 100% 100%, 0 100%);
+}
+.layer[data-layer="sky"] {
+  overflow: hidden;
+  clip-path: polygon(0 0, 100% 11%, 100% 100%, 0 100%);
+  background: linear-gradient(#b8ddef, #fff2ce 57%, #e5cd9f);
+}
+
+.cloud {
+  position: absolute;
+  top: 19%;
+  left: 15%;
+  width: 54%;
+  height: 9%;
+  background: #fffdf6;
+  border-radius: 50%;
+  filter: blur(.55cqw);
+  animation: drift 23s ease-in-out infinite alternate;
+}
+.cloud::before, .cloud::after {
+  content: "";
+  position: absolute;
+  inset: -76% 30% 8% 17%;
+  border-radius: 50%;
+  background: inherit;
+}
+.cloud::after { inset: -37% 13% 15% 55%; }
+.cloud + .cloud { left: 48%; top: 33%; scale: .7; animation-delay: -18s; }
+
+.layer[data-layer="shelf"] {
+  transform: rotate(-.7deg);
+  background: linear-gradient(#a06339 5%, #784125 40%, #57321e 90%);
+  box-shadow: 1.3cqw 1.2cqw 1.5cqw #4a230d70, .3cqw .35cqw .5cqw #4a230d70;
+}
+.layer[data-layer="books"], .layer[data-layer="vine"], .layer[data-layer="pegboard"] {
+  filter: drop-shadow(.65cqw .65cqw .65cqw #502b1278);
+}
+.layer[data-layer="pegboard"] use[data-layer] {
+  filter: drop-shadow(3px 7px 5px #451e1085);
+}
+.layer[data-layer="nightLight"] {
+  filter: drop-shadow(0 -.3cqw 1.9cqw #ffb74b);
+}
+.layer[data-layer="vine"] { transform-origin: 66% 35%; animation: sway 7s ease-in-out infinite alternate; }
+.layer[data-layer="workstation"] { transform: rotate(1.5deg); }
+.layer[data-layer="desk"] { filter: drop-shadow(1cqw .65cqw .85cqw #48230885); }
+.layer[data-layer="monitor"], .layer[data-layer="lamp"], .layer[data-layer="pencils"],
+.layer[data-layer="notebooks"] { filter: drop-shadow(.35cqw .35cqw .4cqw #542e1a70); }
+.layer[data-layer="monstera"] > img { filter: drop-shadow(.7cqw .5cqw .6cqw #44221187); }
+.layer[data-layer="rug"] { filter: drop-shadow(.3cqw .45cqw .3cqw #50290795); }
+.layer[data-layer="beanbag"] { filter: drop-shadow(.75cqw .9cqw .7cqw #56241392); }
+.layer[data-layer="portrait"], .frames { filter: drop-shadow(.55cqw 1cqw .8cqw #46190069); }
+.layer[data-layer="seatShadow"] {
+  border-radius: 50%;
+  background: #39100285;
+  filter: blur(1cqw);
+}
+.layer[data-layer="annotation"] { transform: rotate(-3deg); }
+.layer[data-layer="annotation"] span {
+  position: absolute;
+  top: -10%;
+  left: 43%;
+  font: italic 3.7cqw/1 var(--serif);
+  transform: rotate(-12deg);
+}
+
+.spot {
+  text-decoration: none;
+  color: var(--ink);
+  width: max(44px, 4cqw);
+  height: max(44px, 4cqw);
+  position: absolute;
+  transform: translate(-50%, -50%);
+  pointer-events: auto;
+  display: grid;
+  place-items: center;
+  font-size: 0;
+  border-radius: 50%;
+}
+.spot::before {
+  content: "+";
+  display: grid;
+  place-content: center;
+  width: max(23px, 2.62cqw);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #fffdfa;
+  font-size: max(19px, 2.15cqw);
+  font-weight: 700;
+  line-height: 1;
+  box-shadow: 0 2px 7px #2515074a;
+  transition: transform .22s, background .22s, color .22s;
+}
+.spot:is(:hover, :focus-visible)::before {
+  transform: scale(1.2) rotate(90deg);
+  background: #161310;
+  color: white;
+}
+@keyframes drift { from { transform: translateX(-60%); } to { transform: translateX(90%); } }
+@keyframes sway { to { transform: rotate(1.3deg); } }
+
+/* Map the clip into the 1100 × 805 room. Its final portrait starts at
+   (195, 237) inside the clip, matching the seating layer at (505, 177). */
+.frames {
+  position: absolute;
+  width: calc(100% * 880 / 1100);
+  height: calc(100% * 860 / 805);
+  left: calc(100% * (505 - 195) / 1100);
+  top: calc(100% * (177 - 237) / 805);
+  opacity: 0;
+  mask-image: linear-gradient(to left, transparent, black 4%);
+}
+/* Swap the aligned final frame and the SVG in one paint. Only the label fades. */
+.scene[data-entrance="playing"] .frames { opacity: 1; }
+.scene[data-entrance="playing"] :is([data-layer="portrait"], [data-layer="annotation"]) {
+  opacity: 0;
+}
+.scene[data-entrance="done"] [data-layer="annotation"] { transition: opacity .3s .12s; }
+/* The contact shadow stays on the cushion through the video-to-photo swap. */
+.scene[data-entrance="playing"] [data-layer="seatShadow"] { opacity: 0; }
+.scene[data-entrance="playing"]:has(.frames[data-landed]) [data-layer="seatShadow"] {
+  opacity: 1;
+  transition: opacity .3s .12s;
+}
+.scene:has(.frames[data-landed]) [data-layer="beanbag"] {
+  transform-origin: center bottom;
+  animation: cushion .52s ease-out;
+}
+@keyframes cushion {
+  32% { transform: scale(1.022, .934); }
+  66% { transform: scale(.995, 1.012); }
+}
+
+/* A static portrait also works without JavaScript or with reduced motion. */
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  .scene[data-entrance="waiting"] :is([data-layer="portrait"], [data-layer="annotation"], [data-layer="seatShadow"]) {
+    animation: waitForFrames 4s step-end;
+  }
+}
+@keyframes waitForFrames { from { opacity: 0; } }
+
+.control {
+  position: absolute;
+  top: clamp(2px, 6cqw - 48px, 3.6%);
+  right: 3.1%;
+  display: flex;
+  align-items: center;
+  gap: .55em;
+  min-height: 44px;
+  padding: 0 .9em;
+  border-radius: 99px;
+  border: 1px solid #22171250;
+  background: var(--paper);
+  font-size: clamp(.93rem, 1.2cqw, 1.15rem);
+  font-weight: 600;
+  transition: color .2s, background .2s;
+}
+.control:is(:hover, :focus-visible) { color: var(--paper); background: var(--ink); }
+
+@media (max-width: 760px), (max-aspect-ratio: 1/1) {
+  .control { right: 5.5%; top: clamp(16px, 2.6svh, 32px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .control, .frames { display: none; }
+  .scene[data-entrance] :is([data-layer="portrait"], [data-layer="annotation"]) { opacity: 1; }
+}

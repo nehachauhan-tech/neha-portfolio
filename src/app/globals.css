@@ -1,0 +1,221 @@
+* { box-sizing: border-box; }
+:root {
+  --paper: #f2ebe5;
+  --ink: #0c0b0a;
+  --orange: #ff6500;
+  --ivory: #fffbf7;
+  --muted: #594d44;
+  --accent-ink: #9c3c00;
+  --hair: #22171240;
+  --serif: "Times New Roman", Times, "Liberation Serif", serif;
+}
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 400 1.125rem/1.45 var(--serif);
+}
+h1, h2, h3, p { margin: 0; }
+h1, h2 {
+  font-weight: 400;
+  letter-spacing: -.065em;
+  line-height: .9;
+}
+h1 i, h2 i, h2 em { letter-spacing: -.06em; }
+h1 span, h2 span { color: var(--orange); font-style: normal; }
+h3 { font-weight: 400; letter-spacing: -.035em; }
+input, textarea, select { font: inherit; }
+a, button { color: inherit; }
+button {
+  background: none;
+  padding: 0;
+  border: 0;
+  font: inherit;
+  letter-spacing: inherit;
+  cursor: pointer;
+}
+button, a {
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+:focus-visible { outline: 3px solid #9e3c00; outline-offset: 5px; }
+html { scroll-behavior: smooth; }
+.opening { overflow: clip; display: grid; place-items: center; min-height: 100svh; }
+.hero {
+  width: min(100%, 123rem, max(177.7svh, 70rem));
+  position: relative;
+  aspect-ratio: 1672 / 941;
+  container-type: inline-size;
+}
+header {
+  position: absolute;
+  top: 3.6%;
+  left: 2.8%;
+}
+.logo { display: block; width: max(44px, 4.1cqw); height: auto; }
+.links a { display: flex; align-items: center; }
+a:hover { color: var(--accent-ink); }
+a svg { width: .83em; height: .83em; transition: transform .25s; }
+a:hover svg { transform: translate(.08em, -.08em); }
+.intro {
+  position: absolute;
+  left: 3.25%;
+  top: 27%;
+  z-index: 1;
+  animation: arrive .55s ease-out;
+}
+.role {
+  font-size: max(.85rem, 1.4cqw);
+  line-height: 1.25;
+  font-weight: 700;
+  letter-spacing: .09em;
+  text-transform: uppercase;
+}
+h1 {
+  font-size: 8.82cqw;
+  line-height: .83;
+  margin: .17em 0 .21em -.045em;
+}
+h1 i { display: block; }
+.summary {
+  font-size: 2.43cqw;
+  line-height: 1.23;
+  letter-spacing: -.018em;
+}
+.office {
+  position: absolute;
+  width: 65.79%;
+  top: 11.48%;
+  right: 3.11%;
+  animation: arrive .7s ease-out;
+}
+.location {
+  display: flex;
+  align-items: center;
+  gap: .35em;
+  position: absolute;
+  bottom: 4%;
+  left: 3.25%;
+  font-size: max(.9rem, 1.5cqw);
+}
+.location svg { width: 1.1em; height: 1.1em; }
+
+@keyframes arrive { from { transform: translateY(12px); opacity: .25; } }
+
+/* Track each element on entry, including stacked content on tall mobile
+   sections. On exit the whole composition moves as one, preserving alignment. */
+@media (prefers-reduced-motion: no-preference) {
+  [data-reveal] {
+    --offset-x: 0px;
+    --offset-y: clamp(18px, 4svh, 44px);
+    --entry-scale: 1;
+    --entry-angle: 0deg;
+    --entry-end: 25%;
+  }
+  [data-reveal="title"] { --offset-y: 6svh; --entry-end: 31%; }
+  [data-reveal="left"] { --offset-x: max(-3vw, -48px); }
+  [data-reveal="right"] { --offset-x: min(3vw, 48px); }
+  [data-reveal="scene"] { --entry-scale: .94; --entry-end: 32%; }
+  [data-reveal="compass"] { --entry-scale: .91; --entry-angle: -16deg; --entry-end: 36%; }
+  [data-reveal="footer"] { --offset-y: 12px; }
+
+  [data-entering] { animation: reveal-on-scroll .6s ease-out; }
+  @supports (animation-timeline: view()) and (animation-range: cover 0% cover 25%) {
+    main::before {
+      content: "";
+      position: fixed;
+      inset: 0 0 auto;
+      z-index: 10;
+      height: 2px;
+      pointer-events: none;
+      background: var(--orange);
+      transform-origin: left;
+      animation: reading-progress linear both;
+      animation-timeline: scroll(root);
+    }
+    main > :is(.opening, section) { view-timeline-name: --section; }
+    [data-recede] {
+      animation: recede ease-in backwards;
+      animation-timeline: --section;
+      animation-range: exit 0% exit 100%;
+    }
+    [data-reveal] {
+      animation: reveal-on-scroll cubic-bezier(.22,.62,.36,1) backwards;
+      animation-timeline: view();
+      animation-range: cover 0% cover var(--entry-end);
+    }
+    /* The last row can only scroll as far as its own height. */
+    [data-reveal="footer"] { animation-range: entry 0% entry 95%; }
+  }
+  [data-reveal]:focus-within { animation: none; }
+}
+@keyframes reading-progress { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes recede { to { transform: scale(.955); opacity: .5; } }
+@keyframes reveal-on-scroll {
+  from {
+    opacity: .12;
+    transform: translate(var(--offset-x), var(--offset-y)) rotate(var(--entry-angle)) scale(var(--entry-scale));
+  }
+}
+
+@media (max-width: 760px), (max-aspect-ratio: 1/1) {
+  .hero {
+    width: min(100%, 40rem);
+    min-height: 100svh;
+    aspect-ratio: auto;
+    padding: clamp(16px, 2.6svh, 32px) 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    gap: clamp(20px, 3.8svh, 42px);
+  }
+  header, .intro, .office, .location { position: static; }
+  header { width: 89%; }
+  .logo { width: clamp(42px, 11.8cqw, 60px); }
+  .intro { text-align: center; }
+  .role { font-size: clamp(.82rem, 3.7cqw, 1.15rem); }
+  h1 { font-size: min(23.5cqw, 11.5svh); margin: .16em 0 .2em; line-height: .86; }
+  .summary { font-size: clamp(1.1rem, 5.1cqw, 1.55rem); line-height: 1.28; }
+  .office { width: 93%; }
+  .location { font-size: .92rem; }
+}
+
+@media (max-width: 760px) and (max-height: 710px), (min-width: 600px) and (max-aspect-ratio: 1/1) {
+  .hero { gap: 16px; padding: 14px 0; }
+  .office { width: min(93%, 72svh); }
+}
+@media (max-width: 420px) and (max-height: 610px) {
+  .hero { gap: 10px; padding: 9px 0; }
+  .office { width: min(93%, 47svh); }
+}
+
+body:has(dialog[open]) { overflow: hidden; }
+dialog, textarea { overscroll-behavior: contain; }
+dialog {
+  width: min(92vw, 33rem);
+  max-height: 86svh;
+  background: var(--paper);
+  color: var(--ink);
+  padding: 0;
+  border: none;
+  border-radius: 1.5rem;
+}
+dialog[open] { animation: arrive .24s ease-out; }
+dialog::backdrop { background: #1d140f80; backdrop-filter: blur(6px); }
+article { padding: clamp(1.35rem, 5vw, 2.45rem); }
+.close { float: right; border-radius: 50%; width: 44px; height: 44px; background: #fff; font-size: 1.7rem; }
+.close:hover { background: var(--ink); color: white; }
+dialog h2 { font-size: clamp(1.85rem, 6vw, 2.6rem); line-height: 1.1; letter-spacing: -.065em; margin-bottom: 1.35rem; }
+dialog h3 { font-size: 1.3rem; }
+dialog section { padding-top: 1rem; border-top: 1px solid #d2c8bc; }
+dialog section + section, .links + section, dialog p + p { margin-top: 1.15rem; }
+article p { color: #4f4742; margin-top: .3em; }
+.links { display: flex; flex-wrap: wrap; gap: .75rem 1.3rem; margin-top: .75rem; }
+.links a { gap: .25rem; font-weight: 700; text-underline-offset: 4px; overflow-wrap: anywhere; }
+.links svg { flex-shrink: 0; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
