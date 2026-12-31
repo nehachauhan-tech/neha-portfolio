@@ -2,8 +2,22 @@
 
 import Image from "next/image";
 import { useEffect, useRef, useState, type CSSProperties } from "react";
-import { sockets, tools, type Tool } from "./stack-layout";
+import { mobileHeight, sockets, tools, type Tool } from "./stack-layout";
 import styles from "./tech-stack.module.css";
+
+const icons: Partial<Record<Tool, string>> = {
+  uploadthing: "uploadthing.ico",
+  claude: "claude-icon.svg",
+  antigravity: "antigravity.svg",
+  eks: "aws-eks.svg",
+  ecs: "aws-ecs.svg",
+};
+
+function ToolIcon({ id }: { id: Tool }) {
+  const file = icons[id];
+  if (file) return <Image src={"/stack/" + file} alt="" width={48} height={48} unoptimized />;
+  return <svg aria-hidden="true"><use href={"/stack/marks.svg#" + (id === "native" ? "react" : id)} /></svg>;
+}
 
 function Chip() {
   return (
@@ -24,7 +38,7 @@ function Wiring({ layout, highlight }: {
   const wide = layout === "desktop";
   return (
     <svg aria-hidden="true" className={wide ? styles.desktop : styles.mobile}
-      viewBox={wide ? "0 0 1672 941" : "0 0 400 860"} fill="none"
+      viewBox={wide ? "0 0 1672 941" : "0 0 400 " + mobileHeight} fill="none"
       strokeLinecap="round" strokeLinejoin="round">
       {sockets.map(socket => {
         const { id, bright, delay } = socket;
@@ -92,7 +106,7 @@ export default function TechStack() {
                 className={`${styles.tool} ${highlight(id)}`}
                 style={{
                   "--x": `${100 * desktop.x / 1672}%`, "--y": `${100 * desktop.y / 941}%`,
-                  "--mx": `${mobile.x / 4}%`, "--my": `${100 * mobile.y / 860}%`,
+                  "--mx": `${mobile.x / 4}%`, "--my": `${100 * mobile.y / mobileHeight}%`,
                 } as CSSProperties}
                 onPointerEnter={event => { if (event.pointerType === "mouse") setPreview(id); }}
                 onPointerLeave={() => setPreview(null)}
@@ -100,9 +114,7 @@ export default function TechStack() {
                 onBlur={() => setPreview(null)}
                 onClick={() => { setPreview(null); setPinned(pinned === id ? null : id); }}>
                 <span className={styles.icon}>
-                  {id === "uploadthing"
-                    ? <Image src="/stack/uploadthing.ico" alt="" width={48} height={48} unoptimized />
-                    : <svg aria-hidden="true"><use href={`/stack/marks.svg#${id}`} /></svg>}
+                  <ToolIcon id={id} />
                 </span>
                 <span className={styles.label}>{tools[id][0]}</span>
               </button>

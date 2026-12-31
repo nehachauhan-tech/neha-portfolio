@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { github, projects } from "./projects";
@@ -277,6 +278,7 @@ export default function ProjectPlayer() {
           <div className={styles.links} data-reveal="up">
             <a href={project.demo} aria-label={"Live demo for " + project.name} target="_blank" rel="noopener">Live demo <Icon name="arrow" /></a>
             <a href={github + "/" + project.repo} aria-label={"GitHub for " + project.name} target="_blank" rel="noopener">GitHub <Icon name="arrow" /></a>
+            <Link href={"/projects/" + project.id} aria-label={"Project details for " + project.name}>Details <Icon name="arrow" /></Link>
           </div>
         </div>
       </div>

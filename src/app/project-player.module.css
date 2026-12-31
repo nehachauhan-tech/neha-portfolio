@@ -102,7 +102,7 @@
   50% { scale: 1 1.12; }
 }
 .layout[data-playing="true"] .indic span { animation: levels .64s ease-in-out infinite; }
-.links { align-self: start; display: flex; align-items: center; gap: 2cqw; }
+.links { align-self: start; display: flex; flex-wrap: wrap; align-items: center; gap: 2cqw; }
 .links a { gap: .55em; font-size: max(16px,1.36cqw); letter-spacing: 0; font-weight: 570; }
 .links svg { font-size: .9em; transition: transform .18s; }
 .links a:hover svg { transform: translate(.12em,-.12em); }
@@ -113,7 +113,7 @@
   padding: .86em 1.45em;
 }
 .links a:first-child:hover { background: var(--accent-ink); }
-.links a:last-child { padding: .25em 0; border-bottom: 1px solid; }
+.links a + a { padding: .25em 0; border-bottom: 1px solid; }
 
 .player {
   position: relative;
@@ -484,7 +484,7 @@
     font-size: 5.5cqw;
   }
   .hint { display: none; }
-  .links { align-self: center; gap: 7cqw; }
+  .links { align-self: center; gap: 5cqw; }
   .links a { font-size: 4.4cqw; min-height: 44px; }
   .viewer { inset: 0 -.75%; border-width: 1cqw; border-radius: 2.3cqw; aspect-ratio: 1.48; }
   .now button { font-size: 3.6cqw; min-height: 10cqw; }

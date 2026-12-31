@@ -4,7 +4,7 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 import styles from "./office.module.css";
 
 type Phase = "waiting" | "playing" | "done";
-const landingTime = 138 / 60;
+const landingTime = 124 / 60;
 
 // Some browsers can decode the video codec but discard its alpha channel.
 function hasTransparency(video: HTMLVideoElement) {
@@ -47,7 +47,7 @@ export default function OfficeEntrance({ children }: { children: ReactNode }) {
 
       observer.observe(video);
       video.muted = true;
-      video.src = `/hero/portrait-walk.${useHevc ? "mov" : "webm"}?v=5`;
+      video.src = `/hero/portrait-walk.${useHevc ? "mov" : "webm"}?v=6`;
       await video.play();
       if (cancelled) return;
       if (!hasTransparency(video)) return finish();

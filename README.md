@@ -1,6 +1,6 @@
 # Neha Chauhan’s portfolio
 
-The portfolio uses Next.js App Router, React, TypeScript and CSS. All six sections share the hero palette and the Selected projects serif in [globals.css](src/app/globals.css). The font stack uses Times New Roman or a system serif fallback, with no font downloads. Artwork is local. No credentials are required.
+The portfolio uses Next.js App Router, React, TypeScript and CSS. All sections share the hero palette and the Selected projects serif in [globals.css](src/app/globals.css). The font stack uses Times New Roman or a system serif fallback, with no font downloads. Artwork is local. No credentials are required.
 
 ## Run locally
 
@@ -28,9 +28,9 @@ The floor and walls share a texture with separate clip paths. The pegboard acces
 
 ### Entrance animation
 
-The intro plays once over the layered room. The transparent clip contains 210 frames at 60 fps (3.5 seconds). The face, hair, sweater, hands and laptop move together using [the seated portrait](public/hero/neha.webp). The upper body keeps the photo’s aspect ratio throughout. The two legs have separate meshes and shoe profiles. The nearer foot tucks behind the opposite shin as the legs cross. The beanbag responds at frame 138. Keep `landingTime` in [office-entrance.tsx](src/app/office-entrance.tsx) in sync if the clip changes.
+The intro plays once over the layered room. The transparent clip contains 240 frames at 60 fps (4 seconds). The head keeps the facial features from [the seated portrait](public/hero/neha.webp). The shoulders, arms and laptop shift as she bends. The feet plant in sequence and the knees fold at different times so the nearer shoe tucks behind the opposite shin. At frame 124 the beanbag compresses and a masked copy of its raised edge overlaps the hip. Keep `landingTime` in [office-entrance.tsx](src/app/office-entrance.tsx) in sync if the clip changes.
 
-Safari uses HEVC with alpha. Other supported browsers load VP9 with alpha. Both clips cover an 880 × 860 area starting at (310, −60) on the 1100 × 805 office artboard. The last 25 frames hold the original portrait at (195, 237) inside the video. The player switches to the SVG in one paint to keep the edges sharp. Update `.frames` in [office.module.css](src/app/office.module.css) if the crop changes. The local renderer, frame checks and previews are in `output/hero-audit/`. The Safari encoder is in `output/hero-smooth/encode.swift`.
+Safari uses HEVC with alpha. Other supported browsers load VP9 with alpha. Both clips cover an 880 × 860 area starting at (310, −60) on the 1100 × 805 office artboard. The last 22 frames hold the original portrait at (195, 237) inside the video. The player switches to the SVG in one paint to keep the edges sharp. Update `.frames` in [office.module.css](src/app/office.module.css) if the crop changes. The local renderer, frame checks and previews are in `output/hero-depth-v6/`. The Safari encoder is in `output/hero-smooth/encode.swift`.
 
 Reduced motion, data saver and direct section links skip the video request. Unsupported playback, a slow load, Skip intro or leaving the hero restores the seated portrait. Open the root URL without a hash to watch it again.
 
@@ -63,7 +63,7 @@ On mobile the contact dock sits under the scene, followed by the bio and service
 
 Open [Tech stack](http://localhost:3000/#tech-stack) to jump to the board. All tools are visible by default. Hover or focus a tool to highlight its connection, then click or tap to pin it. Select it again or press Escape to show all connections again.
 
-- [stack-layout.ts](src/app/stack-layout.ts) holds the tool names, categories and connector coordinates. The first three entries connect above the processor. The next two groups of 15 make up the side banks. Update both layouts if you change the number of tools.
+- [stack-layout.ts](src/app/stack-layout.ts) holds the tool names, categories and connector coordinates. Desktop has three tools above the processor, 14 on each side and three below. Mobile has four above and six rows of five below. Update both layouts if you change the number of tools.
 - [tech-stack.tsx](src/app/tech-stack.tsx) handles selection, keyboard controls and the first entrance. The signals stop when the section leaves the viewport.
 - [tech-stack.module.css](src/app/tech-stack.module.css) controls the processor, copper traces, glow and reduced motion. At widths up to 960px the board uses vertical tracks.
 - [public/stack](public/stack) contains the SVG symbol sheet, decorative board traces, UploadThing icon and attribution. The chip reuses the hero monogram.
@@ -80,7 +80,7 @@ The monitor in the hero links to [Selected projects](http://localhost:3000/#proj
 
 Open [Experience](http://localhost:3000/#experience) to see the compass. List roles from newest to oldest. The first role appears by default. Use the right arrow or swipe left on the dial to see earlier roles. The caption shows the city for the selected role.
 
-Edit the roles and city names in [experience.tsx](src/app/experience.tsx). Each [landmark illustration](public/experience) is a horizontal WebP strip of three equal squares. [experience.module.css](src/app/experience.module.css) shows only the rightmost square for the night view and controls the dial, transitions and responsive layout.
+Edit the roles, cities, summaries and résumé bullets in [work-history.ts](src/app/work-history.ts). Each [landmark illustration](public/experience) is a horizontal WebP strip of three equal squares. [experience.module.css](src/app/experience.module.css) shows only the rightmost square for the night view and controls the dial, transitions and responsive layout.
 
 ## Customize Contact
 
@@ -88,9 +88,20 @@ Open [Contact](http://localhost:3000/#contact) or scroll down from Experience. C
 
 [contacts.ts](src/app/contacts.ts) holds the contact links shared with About and the résumé. Send message opens a prefilled email draft in the visitor’s email app. The visitor sends the message there or copies it from the draft view. The site does not store submissions or require mail credentials.
 
+## Search and sharing
+
+The canonical site is [neha-portfolio-indol.vercel.app](https://neha-portfolio-indol.vercel.app/). If the production domain changes, set `SITE_URL` to the new HTTPS origin before building. Keep the production origin on preview builds so they point to the same canonical pages.
+
+- [site.ts](src/app/site.ts) supplies page metadata. [structured-data.tsx](src/app/structured-data.tsx) describes Neha and her projects in JSON-LD. Update the current employer there when changing the About and Experience sections.
+- Project links, tools and summaries come from [projects.ts](src/app/projects.ts). Each project also needs an entry in the [project page](src/app/projects/%5Bid%5D/page.tsx) with its own explanation, example and screenshot description.
+- [robots.txt](src/app/robots.ts) allows public crawling. The [sitemap](src/app/sitemap.ts) lists the homepage and project pages. Section anchors share the homepage URL.
+- The homepage share card is [a 1200 × 630 screenshot](public/neha-chauhan.jpg) of the settled hero. Project links use their own screenshots.
+
+After a domain change, verify the canonical links and image URLs on the live site, then submit `/sitemap.xml` for that domain in Search Console.
+
 ## Rendering and checks
 
-Next.js prerenders the portfolio sections and streams the initial Mumbai time in the résumé dialog. The résumé button opens an HTML summary with contact links. Edit those details in [page.tsx](src/app/page.tsx). The larger textures use responsive Next.js image sizing.
+Next.js prerenders the homepage and the project pages as static HTML. The résumé button opens an HTML summary with contact links. The Mumbai clock runs while the dialog is open. Edit the résumé in [page.tsx](src/app/page.tsx) and the shared professional title and skill groups in [site.ts](src/app/site.ts). The larger textures use responsive Next.js image sizing.
 
 Run `npm run lint`, `npm run typecheck` and `npm run build`. Use `npm start` to preview the production build.
 

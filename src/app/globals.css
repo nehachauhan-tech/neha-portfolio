@@ -78,6 +78,8 @@ h1 {
 }
 h1 i { display: block; }
 .summary {
+  max-width: 30cqw;
+  text-wrap: balance;
   font-size: 2.43cqw;
   line-height: 1.23;
   letter-spacing: -.018em;
@@ -176,7 +178,7 @@ h1 i { display: block; }
   .intro { text-align: center; }
   .role { font-size: clamp(.82rem, 3.7cqw, 1.15rem); }
   h1 { font-size: min(23.5cqw, 11.5svh); margin: .16em 0 .2em; line-height: .86; }
-  .summary { font-size: clamp(1.1rem, 5.1cqw, 1.55rem); line-height: 1.28; }
+  .summary { max-width: min(88cqw, 15em); margin-inline: auto; font-size: clamp(1.1rem, 5.1cqw, 1.55rem); line-height: 1.28; }
   .office { width: 93%; }
   .location { font-size: .92rem; }
 }
@@ -208,6 +210,15 @@ article { padding: clamp(1.35rem, 5vw, 2.45rem); }
 .close:hover { background: var(--ink); color: white; }
 dialog h2 { font-size: clamp(1.85rem, 6vw, 2.6rem); line-height: 1.1; letter-spacing: -.065em; margin-bottom: 1.35rem; }
 dialog h3 { font-size: 1.3rem; }
+.resume-job { margin-top: 1rem; }
+.resume-job h4, .resume-job p { margin: 0; }
+.resume-job p { font-size: 1rem; }
+.resume-job ul { padding-inline-start: 1.1em; margin: .6em 0 0; }
+.resume-job li + li { margin-top: .35em; }
+.resume-job li::marker { color: var(--accent-ink); }
+#resume dl, #resume dd { margin: 0; }
+#resume dt { font-weight: 700; margin-top: .8em; }
+#resume dd { color: var(--muted); }
 dialog section { padding-top: 1rem; border-top: 1px solid #d2c8bc; }
 dialog section + section, .links + section, dialog p + p { margin-top: 1.15rem; }
 article p { color: #4f4742; margin-top: .3em; }

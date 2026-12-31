@@ -2,25 +2,8 @@
 
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
+import { roles } from "./work-history";
 import styles from "./experience.module.css";
-
-const roles = [
-  {
-    dates: "Jun 2026 – Present", title: "Software Developer",
-    company: "Screenplayers Private Limited", city: "Mumbai", image: "gateway-of-india",
-    description: "I build Node.js and Express APIs, deploy services on AWS and manage app releases for the company’s in-house operating system.",
-  },
-  {
-    dates: "Nov 2025 – Jan 2026", title: "Full Stack Developer Intern",
-    company: "Bizmet Service Private Ltd", city: "Jaipur", image: "jal-mahal",
-    description: "I added JWT authentication across application modules and tuned database queries to make REST APIs respond faster under load.",
-  },
-  {
-    dates: "Aug 2024 – Oct 2024", title: "Frontend Developer Intern",
-    company: "Softvolt Company", city: "Jaipur", image: "hawa-mahal",
-    description: "I built responsive interfaces, connected them to REST APIs and fixed layouts that rendered differently across browsers.",
-  },
-];
 
 const icons = {
   pin: <><path d="M12 22S4 14 4 9a8 8 0 1 1 16 0c0 5-8 13-8 13Z" /><circle cx="12" cy="9" r="2.75" /></>,

@@ -79,6 +79,12 @@
 .layer[data-layer="monstera"] > img { filter: drop-shadow(.7cqw .5cqw .6cqw #44221187); }
 .layer[data-layer="rug"] { filter: drop-shadow(.3cqw .45cqw .3cqw #50290795); }
 .layer[data-layer="beanbag"] { filter: drop-shadow(.75cqw .9cqw .7cqw #56241392); }
+/* Reuse the cushion's raised right fold in front of the hip. */
+.layer[data-layer="seatRim"] {
+  z-index: 2;
+  mask-image: radial-gradient(ellipse 36% 72% at 93% 100%, transparent 68%, black 81% 98%, transparent 100%);
+  clip-path: inset(31% 11% 14% 50%);
+}
 .layer[data-layer="portrait"], .frames { filter: drop-shadow(.55cqw 1cqw .8cqw #46190069); }
 .layer[data-layer="seatShadow"] {
   border-radius: 50%;
@@ -146,19 +152,19 @@
   opacity: 0;
 }
 .scene[data-entrance="done"] [data-layer="annotation"] { transition: opacity .3s .12s; }
-/* The contact shadow stays on the cushion through the video-to-photo swap. */
-.scene[data-entrance="playing"] [data-layer="seatShadow"] { opacity: 0; }
-.scene[data-entrance="playing"]:has(.frames[data-landed]) [data-layer="seatShadow"] {
+/* Reveal the foreground fold and contact shadow only once she sits down. */
+.scene[data-entrance="playing"] :is([data-layer="seatShadow"], [data-layer="seatRim"]) { opacity: 0; }
+.scene[data-entrance="playing"]:has(.frames[data-landed]) :is([data-layer="seatShadow"], [data-layer="seatRim"]) {
   opacity: 1;
-  transition: opacity .3s .12s;
+  transition: opacity .22s .08s;
 }
-.scene:has(.frames[data-landed]) [data-layer="beanbag"] {
+.scene[data-entrance="playing"]:has(.frames[data-landed]) :is([data-layer="beanbag"], [data-layer="seatRim"]) {
   transform-origin: center bottom;
-  animation: cushion .52s ease-out;
+  animation: cushion .75s ease-out;
 }
 @keyframes cushion {
-  32% { transform: scale(1.022, .934); }
-  66% { transform: scale(.995, 1.012); }
+  38% { transform: scale(1.022, .925); }
+  68% { transform: scale(.996, 1.012); }
 }
 
 /* A static portrait also works without JavaScript or with reduced motion. */

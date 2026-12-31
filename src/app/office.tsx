@@ -127,6 +127,7 @@ function ReadingCorner() {
       <Layer name="portrait" parent={seat} box={[102, -186, 420, 556]}>
         <Portrait />
       </Layer>
+      <Layer name="seatRim" parent={seat} src="seat" box={[0, 0, ...seat]} />
       <Layer name="annotation" parent={seat} box={[435, -187, 97, 84]}>
         <svg viewBox="0 0 97 84" fill="none" stroke="currentColor" strokeWidth="2.5"
              strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">

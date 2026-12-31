@@ -91,7 +91,7 @@
 }
 .bio h3 span::before { bottom: -.23em; left: -.27em; }
 .bio h3 span::after { top: -.23em; right: -.27em; }
-.bio p { margin: .85em 0 1.15em; font-weight: 475; line-height: 1.36; }
+.bio p { margin: .85em 0; font-weight: 475; line-height: 1.36; text-wrap: pretty; }
 .resume {
   display: flex;
   width: 100%;
@@ -199,9 +199,12 @@
 .dock a:is(:hover,:focus-visible) svg { transform: none; }
 
 @media (min-width: 961px) and (aspect-ratio > 1/1) {
+  .layout { grid-template-rows: auto 1fr; }
   .scene { align-self: start; }
-  .services { grid-row: 1 / 3; }
-  .dock { grid-row: 2; }
+  .bio, .services { grid-row: 1 / 3; }
+  .bio { margin-bottom: 2.5cqw; }
+  .bio p { font-size: max(16px, 1.2cqw); }
+  .dock { grid-column: 2; grid-row: 2; align-self: start; }
 }
 @media (max-width: 960px), (max-aspect-ratio: 1/1) {
   .layout {

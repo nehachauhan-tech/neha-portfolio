@@ -1,10 +1,11 @@
-// Names match the symbols in public/stack/marks.svg.
+// On desktop, three tools sit above the chip, 14 on each side and three below.
 export const tools = {
   javascript: ["JavaScript", "Languages"],
   typescript: ["TypeScript", "Languages"],
   python: ["Python", "Languages"],
   react: ["React", "Frontend"],
   nextjs: ["Next.js", "Frontend"],
+  native: ["React Native", "Mobile"],
   tailwind: ["Tailwind CSS", "Frontend"],
   threejs: ["Three.js", "Frontend"],
   motion: ["Framer Motion", "Frontend"],
@@ -14,25 +15,25 @@ export const tools = {
   clerk: ["Clerk", "Backend"],
   postgres: ["PostgreSQL", "Data"],
   mysql: ["MySQL", "Data"],
-  mongodb: ["MongoDB", "Data"],
   prisma: ["Prisma", "Data"],
   supabase: ["Supabase", "Data"],
   uploadthing: ["UploadThing", "Backend"],
-  gemini: ["Gemini", "AI tools"],
-  openai: ["OpenAI", "AI tools"],
-  bedrock: ["Bedrock", "AI tools"],
-  vertex: ["Vertex AI", "AI tools"],
-  n8n: ["n8n", "AI tools"],
   aws: ["AWS", "Cloud"],
+  eks: ["EKS", "AWS"],
+  ecs: ["ECS", "AWS"],
   ec2: ["EC2", "Cloud"],
   s3: ["S3", "Cloud"],
-  lambda: ["Lambda", "Cloud"],
-  aurora: ["Aurora", "Cloud"],
   docker: ["Docker", "DevOps"],
   kubernetes: ["Kubernetes", "DevOps"],
   terraform: ["Terraform", "DevOps"],
   cicd: ["CI/CD", "DevOps"],
   git: ["Git", "DevOps"],
+  bedrock: ["Bedrock", "AI tools"],
+  openai: ["OpenAI", "AI tools"],
+  n8n: ["n8n", "AI automation"],
+  claude: ["Claude", "AI tools"],
+  gemini: ["Gemini", "AI tools"],
+  antigravity: ["Antigravity", "AI tools"],
 } as const;
 
 export type Tool = keyof typeof tools;
@@ -45,9 +46,16 @@ function desktop(index: number) {
     return { x, y: 230, path: `M${x} 306V315l${(1 - index) * 74} 74V408` };
   }
 
-  const right = index >= 18;
+  if (index >= 31) {
+    const offset = index - 32;
+    const x = 836 + offset * 240;
+    const pin = 836 + offset * 76;
+    return { x, y: 806, path: `M${x} 806V764L${pin} 676V628` };
+  }
+
+  const right = index >= 17;
   const mirror = (x: number) => right ? 1672 - x : x;
-  const slot = (index - 3) % 15;
+  const slot = (index - 3) % 14;
   const row = Math.floor(slot / 3) - 2;
   const column = slot % 3;
   const x = mirror(100 + column * 165);
@@ -63,12 +71,12 @@ function desktop(index: number) {
 // Portrait uses vertical tracks between columns and horizontal branches
 // behind the buttons, leaving clear space below each icon for its label.
 function mobile(index: number) {
-  if (index < 3) {
-    const x = 200 + (index - 1) * 116;
-    return { x, y: 41, path: `M${x} 85V98L${200 + (index - 1) * 38} 142` };
+  if (index < 4) {
+    const x = 50 + index * 100;
+    return { x, y: 41, path: `M${x} 85V98L${200 + (index - 1.5) * 24} 142` };
   }
-  const row = Math.floor((index - 3) / 5);
-  const column = (index - 3) % 5;
+  const row = Math.floor((index - 4) / 5);
+  const column = (index - 4) % 5;
   const x = 44 + column * 78;
   const y = 306 + row * 96;
   const lane = (row - 2.5) * 2.3;
@@ -79,7 +87,9 @@ function mobile(index: number) {
   return { x, y, path };
 }
 
-const bright = new Set<Tool>(["typescript", "react", "motion", "mongodb", "openai", "aws", "terraform", "aurora", "vertex"]);
+const bright = new Set<Tool>(["typescript", "react", "motion", "postgres", "openai", "aws", "terraform", "eks", "claude"]);
+
+export const mobileHeight = 860;
 
 export const sockets = (Object.keys(tools) as Tool[]).map((id, index) => ({
   id,
